@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Sophie · Volviendo a Sophie…</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;color:#222}</style></head>
+<body><p id="m">Volviendo a Sophie…</p>
+<script>
+// Forwards the bank authorisation result (code/state/error) to the Sophie app running on this computer.
+(function () {
+  var target = "http://localhost:47821/bank/callback" + window.location.search;
+  try { window.location.replace(target); } catch (e) {}
+  setTimeout(function () {
+    document.getElementById("m").innerHTML =
+      'Si Sophie no se ha abierto, comprueba que la aplicación está en marcha y <a href="' + target.replace(/"/g, "&quot;") + '">pulsa aquí</a>.';
+  }, 3000);
+})();
+</script></body></html>
